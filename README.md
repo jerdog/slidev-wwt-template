@@ -33,6 +33,7 @@ Code plugin for conversational authoring.
 - [Known issues](#known-issues)
   - [Theme public assets resolve to broken paths](#theme-public-assets-resolve-to-broken-paths)
   - [`<v-clicks>`-native layouts render empty on load](#v-clicks-native-layouts-render-empty-on-load)
+  - [Slidev's Goto slide list stays on screen](#slidevs-goto-slide-list-stays-on-screen)
 - [Developing this theme](#developing-this-theme)
 - [License](#license)
 
@@ -636,6 +637,19 @@ under the hood. On the first render they display nothing until you press
 counter or append `?clicks=999` to the URL. To turn the reveal off instead,
 set `reveal: false` on the slide, or `themeConfig: { clickReveal: false }` for
 the whole deck (see [Theme options](#theme-options-themeconfig)).
+
+### Slidev's Goto slide list stays on screen
+
+A vertical list of slide titles (`1 Title`, `2 Friday, 4:45 p.m.`, …) hangs
+over the top-right of every slide in the preview, and `quote`/`image-full`
+slides show up in it as `undefined`. That list is Slidev's own Goto dialog
+(the `g` key). Slidev 0.49 assumes an empty search returns nothing, but
+fuse.js 7.3+ returns every slide, so the closed dialog never hides its list.
+
+The theme hides the closed dialog in
+[`styles/slidev-fixes.css`](./styles/slidev-fixes.css), so
+`pnpm update slidev-theme-wwt` fixes existing decks. Pressing `g` still opens
+the picker. To avoid `undefined` rows, give title-less layouts a `title:` key.
 
 ## Developing this theme
 
