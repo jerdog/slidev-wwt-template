@@ -13,7 +13,10 @@ const rows = resolveFlag($frontmatter?.rows, undefined, steps.length >= PROCESS_
 </script>
 
 <template>
-  <div :class="['wwt-process slidev-layout', { 'wwt-process--rows': rows }]">
+  <div
+    :class="['wwt-process slidev-layout', { 'wwt-process--rows': rows }]"
+    :style="{ '--wwt-process-count': Math.max(steps.length, 1) }"
+  >
     <GradientRule />
     <TopMonogram layout="process" />
     <h1 v-if="$frontmatter?.title">
@@ -86,32 +89,54 @@ const rows = resolveFlag($frontmatter?.rows, undefined, steps.length >= PROCESS_
 }
 
 /* Rows variant: one full-width row per step (number | title | detail). Used
-   for long step text and automatically from 6 steps up. */
+   for long step text and automatically from 6 steps up.
+
+   It also autosizes. The layout becomes a flex column, the list takes the
+   height left under the title (which can wrap to two lines), and every row
+   gets an equal share of it. Row type is capped at its normal size and
+   shrinks only when a row's share is too small, so a long title or many steps
+   can no longer push the last rows into the footer. `cqh` resolves against the
+   list, which is a size container here. */
+.wwt-process--rows {
+  display: flex;
+  flex-direction: column;
+}
+
+.wwt-process--rows h1 {
+  flex: none;
+}
+
 .wwt-process--rows .wwt-process__steps {
+  flex: 1;
+  min-height: 0;
+  container-type: size;
   grid-auto-flow: row;
   grid-auto-columns: auto;
   grid-template-columns: 1fr;
+  grid-auto-rows: minmax(0, 1fr);
   gap: var(--wwt-space-2);
-  margin-top: var(--wwt-space-6);
+  margin-top: var(--wwt-space-4);
 }
 
 .wwt-process--rows .wwt-process__step {
   display: grid;
-  grid-template-columns: 4rem minmax(0, 1fr) minmax(0, 2fr);
-  align-items: baseline;
+  grid-template-columns: 4rem minmax(0, 1.4fr) minmax(0, 2fr);
+  align-items: center;
   column-gap: var(--wwt-space-4);
-  padding: var(--wwt-space-2) var(--wwt-space-4);
+  padding: 0 var(--wwt-space-4);
   margin: 0;
+  min-height: 0;
   border-top-width: 2px;
 }
 
 .wwt-process--rows .wwt-process__number {
-  font-size: var(--wwt-text-h2);
+  font-size: min(var(--wwt-text-h2), calc(100cqh / var(--wwt-process-count) * 0.42));
 }
 
 .wwt-process--rows .wwt-process__title,
 .wwt-process--rows .wwt-process__detail {
-  font-size: var(--wwt-text-body);
+  font-size: min(var(--wwt-text-body), calc(100cqh / var(--wwt-process-count) * 0.36));
+  line-height: 1.25;
 }
 
 .wwt-process__number {
