@@ -80,14 +80,15 @@ Teaches:
 
 ### Slash commands
 
-| Command             | What it does                                                     |
-| ------------------- | ---------------------------------------------------------------- |
-| `/wwt-talk-new`     | Scaffold a new WWT deck from scratch (topic, audience, duration) |
-| `/wwt-talk-retheme` | Convert an existing `slides.md` to the WWT theme + layouts       |
-| `/wwt-talk-import`  | Compose a WWT `slides.md` from a Markdown content file           |
-| `/wwt-slide-add`    | Add a slide to the current deck with the right layout            |
-| `/wwt-slide-review` | Audit the current deck for tone, layout choice, accessibility    |
-| `/wwt-talk-preview` | Launch `pnpm dev`, attach Slidev's MCP server                    |
+| Command                 | What it does                                                     |
+| ----------------------- | ---------------------------------------------------------------- |
+| `/wwt-talk-new`         | Scaffold a new WWT deck from scratch (topic, audience, duration) |
+| `/wwt-talk-retheme`     | Convert an existing `slides.md` to the WWT theme + layouts       |
+| `/wwt-talk-import`      | Compose a WWT `slides.md` from a Markdown content file           |
+| `/wwt-slide-add`        | Add a slide to the current deck with the right layout            |
+| `/wwt-slide-review`     | Audit the current deck for tone, layout choice, accessibility    |
+| `/wwt-talk-preview`     | Launch `pnpm dev`, attach Slidev's MCP server                    |
+| `/wwt-talk-sync-clicks` | Set each slide's `clicks:` from the `[click]` cues in its notes  |
 
 ## Typical flows
 
@@ -105,6 +106,11 @@ or manual edits to close gaps → `/wwt-talk-preview`.
 `/wwt-talk-import` with an article, outline, or brainstorm dump → outline
 proposed and approved in chat before any file is written → `/wwt-slide-add`
 to fill gaps → `/wwt-talk-preview`.
+
+**Notes-driven clicks.**
+Mark click cues as `[click]` in each slide's speaker notes → run
+`/wwt-talk-sync-clicks` to set every slide's `clicks:` to match (with your
+approval; frontmatter only) → `/wwt-slide-review` flags any that drift.
 
 `/wwt-talk-preview` also attaches Slidev's built-in MCP server so Claude
 gets structured slide tools for the rest of the session (see below).

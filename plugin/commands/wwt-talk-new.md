@@ -23,6 +23,11 @@ You are helping the user bootstrap a new WWT conference talk deck.
    - Optional: a recurring corner motif/badge image (a running visual joke,
      a client logo, a conference badge — anything that should appear in the
      same corner of every slide). Skip this if the user doesn't want one.
+   - Click reveals on or off? By default the reveal layouts (`agenda`,
+     `timeline`, `stats`, `team`, `process`, `boxes`) hide their items until
+     each click. Ask whether the user wants that, or wants content visible
+     from the start with clicks driven only by `[click]` cues in speaker
+     notes. Default to on.
 
 2. **Scaffold the deck.** Create the directory and populate it:
 
@@ -91,6 +96,19 @@ You are helping the user bootstrap a new WWT conference talk deck.
    change needed. Skip this whole sub-step if the user didn't want a badge;
    nothing else in the deck depends on `global-top.vue` existing.
 
+   **If the user wants content visible with notes-driven clicks**, put this
+   in the deck headmatter (the first frontmatter block) of the generated
+   `slides.md`:
+
+   ```yaml
+   themeConfig:
+     clickReveal: false
+   ```
+
+   This turns click-reveal off on every reveal layout. A single slide can
+   still opt back in with `reveal: true`. Skip this if the user wants the
+   default reveals.
+
 3. **Draft `slides.md`.** Use the `wwt-slidev-authoring` skill's recommended
    narrative to sketch a section outline first (bullets in chat), confirm
    with the user, then write full slides. For a 25-minute talk aim for
@@ -117,5 +135,8 @@ You are helping the user bootstrap a new WWT conference talk deck.
    - How to preview: `pnpm dev` inside the deck directory
    - How to export a PDF: `pnpm export`
    - Which layouts you used and why
+   - If the deck uses `[click]` cues in speaker notes, run
+     `/wwt-talk-sync-clicks` after editing notes to set each slide's
+     `clicks:` to match
 
 Do NOT run `pnpm dev` yourself — let the user launch it when they're ready.

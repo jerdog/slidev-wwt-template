@@ -601,8 +601,8 @@ Install it from an interactive Claude Code session:
 ```
 
 Then use slash commands like `/wwt-talk-new`, `/wwt-talk-retheme`,
-`/wwt-talk-import`, `/wwt-slide-add`, `/wwt-slide-review`, and
-`/wwt-talk-preview` to author decks conversationally. Full details in
+`/wwt-talk-import`, `/wwt-talk-sync-clicks`, `/wwt-slide-add`,
+`/wwt-slide-review`, and `/wwt-talk-preview` to author decks conversationally. Full details in
 [`plugin/README.md`](./plugin/README.md).
 
 ## Known issues

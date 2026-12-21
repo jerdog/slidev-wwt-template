@@ -69,6 +69,30 @@ You are reviewing an existing WWT deck for brand compliance and quality.
 - Verify slide count vs likely duration: ~1 slide per 60–90 seconds. Flag
   if the deck is likely too dense or too sparse for typical WWT talks.
 
+### Clicks and reveals
+
+Slidev's `clicks: N` sets a slide's total clicks; speaker notes mark click
+cues as `[click]`. Deck headmatter `themeConfig: { clickReveal: false }`
+turns click-reveal off on every reveal layout, and per-slide
+`reveal: true|false` (on `agenda`, `timeline`, `stats`, `team`, `process`,
+`boxes`) overrides it.
+
+- Flag any slide whose `clicks:` doesn't equal the number of `[click]` cues
+  in its notes. Suggest `/wwt-talk-sync-clicks`.
+- Flag `[click]` cues in the notes of a slide that has no `clicks:` set.
+- Flag per-slide CSS (a scoped `<style>`) that forces
+  `.slidev-vclick-hidden` visible. Suggest `reveal: false` on that slide, or
+  `themeConfig.clickReveal: false` in the headmatter, instead.
+
+### Deck hygiene
+
+- Flag duplicate slide titles across the deck (the `title:` frontmatter, or
+  the first `#` heading). Cite every occurrence. Titles drive navigation and
+  the overview, so duplicates are hard to tell apart.
+- Flag any `layout:` that isn't a WWT layout (e.g. `center`). Suggest the
+  closest WWT layout using the mapping table in
+  `/wwt-talk-retheme` (e.g. `center` becomes `default`).
+
 ## Output format
 
 ```
