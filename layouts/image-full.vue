@@ -1,17 +1,20 @@
 <script setup lang="ts">
 import { useSlideContext } from "@slidev/client";
 const { $frontmatter } = useSlideContext();
+// `fit: contain` shows the whole image (e.g. a tall screenshot) instead of
+// cropping it. The scrim is dropped for contain: it would wash out the image.
+const contain = $frontmatter?.fit === "contain";
 </script>
 
 <template>
-  <div class="wwt-image-full slidev-layout">
+  <div :class="['wwt-image-full slidev-layout', { 'wwt-image-full--contain': contain }]">
     <div
       class="wwt-image-full__bg"
       :style="{ backgroundImage: `url(${$frontmatter?.image ?? ''})` }"
       role="img"
       :aria-label="String($frontmatter?.imageAlt ?? '')"
     />
-    <div class="wwt-image-full__scrim" />
+    <div v-if="!contain" class="wwt-image-full__scrim" />
     <h1 v-if="$frontmatter?.headline" class="wwt-image-full__headline">
       {{ $frontmatter.headline }}
     </h1>
@@ -49,5 +52,14 @@ const { $frontmatter } = useSlideContext();
   max-width: 70%;
   padding: 5rem;
   margin: 0;
+}
+
+.wwt-image-full--contain {
+  background: var(--wwt-accent7-base);
+}
+
+.wwt-image-full--contain .wwt-image-full__bg {
+  background-size: contain;
+  background-repeat: no-repeat;
 }
 </style>

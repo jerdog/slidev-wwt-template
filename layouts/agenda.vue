@@ -1,22 +1,30 @@
 <script setup lang="ts">
 import { useSlideContext } from "@slidev/client";
+import { useThemeOptions } from "../components/useThemeOptions";
 const { $frontmatter } = useSlideContext();
+const reveal = useThemeOptions().reveal(true);
 const items = ($frontmatter?.items ?? []) as string[];
 </script>
 
 <template>
   <div class="wwt-agenda slidev-layout">
     <GradientRule />
-    <div class="wwt-monogram-mark wwt-agenda__monogram" role="img" aria-label="WWT" />
+    <TopMonogram layout="agenda" />
     <div class="wwt-agenda__body">
       <h1>Agenda</h1>
       <ol v-auto-animate class="wwt-agenda__list">
-        <v-clicks>
+        <v-clicks v-if="reveal">
           <li v-for="(item, index) in items" :key="index" class="wwt-agenda__item">
             <span class="wwt-agenda__number">{{ String(index + 1).padStart(2, "0") }}</span>
             <span class="wwt-agenda__label">{{ item }}</span>
           </li>
         </v-clicks>
+        <template v-else>
+          <li v-for="(item, index) in items" :key="index" class="wwt-agenda__item">
+            <span class="wwt-agenda__number">{{ String(index + 1).padStart(2, "0") }}</span>
+            <span class="wwt-agenda__label">{{ item }}</span>
+          </li>
+        </template>
       </ol>
     </div>
     <Footer />

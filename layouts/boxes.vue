@@ -1,27 +1,75 @@
 <script setup lang="ts">
 import { computed } from "vue";
 import { useSlideContext } from "@slidev/client";
+import { useThemeOptions } from "../components/useThemeOptions";
 const { $frontmatter } = useSlideContext();
 
 type BoxItem = { title: string; detail?: string };
 const boxes = computed<BoxItem[]>(() => ($frontmatter?.boxes ?? []) as BoxItem[]);
-const reveal = computed<boolean>(() => Boolean($frontmatter?.reveal));
+// Boxes is the one list layout that does NOT reveal on click by default.
+const reveal = useThemeOptions().reveal(false);
+const compact = computed<boolean>(() => $frontmatter?.compact === true);
+
+// Column count: `columns: N` if set, else 1/2/2 for 1/2/4 boxes (a 2x2 gives
+// four cards more height than a 4-across row) and 3 for everything else.
+const cols = computed<number>(() => {
+  const n = Number($frontmatter?.columns);
+  if (Number.isInteger(n) && n >= 1 && n <= 6) return n;
+  const count = boxes.value.length;
+  return count === 1 ? 1 : count === 2 || count === 4 ? 2 : 3;
+});
+
+// A partly filled last row (5 boxes at 3 columns, 7 at 4, ...) is centred by
+// laying the grid on 2x as many tracks, giving every card `span 2`, and
+// starting the last row's first card at an offset. A full last row needs none
+// of this, so those grids keep plain `cols` tracks.
+const leftover = computed(() => boxes.value.length % cols.value);
+const centered = computed(() => leftover.value > 0 && boxes.value.length > 1);
+const gridStyle = computed(() => ({
+  gridTemplateColumns: `repeat(${centered.value ? cols.value * 2 : cols.value}, 1fr)`,
+}));
+function cardStyle(i: number) {
+  if (!centered.value) return undefined;
+  const firstOfLastRow = boxes.value.length - leftover.value;
+  return i === firstOfLastRow
+    ? { gridColumn: `${cols.value - leftover.value + 1} / span 2` }
+    : undefined;
+}
 </script>
 
 <template>
   <div class="wwt-boxes slidev-layout">
     <GradientRule />
-    <div class="wwt-monogram-mark wwt-boxes__monogram" role="img" aria-label="WWT" />
+    <TopMonogram layout="boxes" />
     <h1 v-if="$frontmatter?.title">
       {{ $frontmatter.title }}
     </h1>
-    <div v-if="reveal" v-auto-animate class="wwt-boxes__grid" :data-count="boxes.length">
-      <v-clicks>
-        <BoxCard v-for="(b, i) in boxes" :key="i" :title="b.title" :detail="b.detail" />
+    <div
+      v-auto-animate
+      :class="['wwt-boxes__grid', { 'wwt-boxes__grid--centered': centered }]"
+      :style="gridStyle"
+      :data-count="boxes.length"
+    >
+      <v-clicks v-if="reveal">
+        <BoxCard
+          v-for="(b, i) in boxes"
+          :key="i"
+          :title="b.title"
+          :detail="b.detail"
+          :compact="compact"
+          :style="cardStyle(i)"
+        />
       </v-clicks>
-    </div>
-    <div v-else class="wwt-boxes__grid" :data-count="boxes.length">
-      <BoxCard v-for="(b, i) in boxes" :key="i" :title="b.title" :detail="b.detail" />
+      <template v-else>
+        <BoxCard
+          v-for="(b, i) in boxes"
+          :key="i"
+          :title="b.title"
+          :detail="b.detail"
+          :compact="compact"
+          :style="cardStyle(i)"
+        />
+      </template>
     </div>
     <div v-if="$slots.default" class="wwt-boxes__footer">
       <slot />
@@ -47,27 +95,17 @@ const reveal = computed<boolean>(() => Boolean($frontmatter?.reveal));
 
 .wwt-boxes__grid {
   display: grid;
+  /* Track count comes from the inline style (see the script): `columns`,
+     or the 1/2/3-column default for the box count. */
   grid-template-columns: repeat(3, 1fr);
   gap: var(--wwt-space-6);
   margin-top: var(--wwt-space-6);
 }
 
-/* One box: don't stretch it across three phantom columns. */
-.wwt-boxes__grid[data-count="1"] {
-  grid-template-columns: 1fr;
+/* Centred last row: every card spans two of the doubled tracks. */
+.wwt-boxes__grid--centered > :deep(*) {
+  grid-column: span 2;
 }
-
-.wwt-boxes__grid[data-count="2"] {
-  grid-template-columns: repeat(2, 1fr);
-}
-
-/* Four boxes: 2x2 gives each card more height than a 4-across row. */
-.wwt-boxes__grid[data-count="4"] {
-  grid-template-columns: repeat(2, 1fr);
-}
-
-/* 3, 5, and 6 boxes need no override — the base 3-column track already
-   wraps them into 3x1, 3+2, and 3x2 via CSS grid's own auto-placement. */
 
 .wwt-boxes__footer {
   margin-top: var(--wwt-space-6);

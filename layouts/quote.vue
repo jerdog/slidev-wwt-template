@@ -9,7 +9,7 @@ const isDark = computed(() => Boolean($frontmatter?.dark));
   <div :class="['wwt-quote slidev-layout', { 'wwt-quote--dark': isDark }]">
     <GraphicDevice v-if="isDark" variant="dark" />
     <GradientRule v-else />
-    <div v-if="!isDark" class="wwt-monogram-mark wwt-quote__monogram" role="img" aria-label="WWT" />
+    <TopMonogram v-if="!isDark" layout="quote" />
     <blockquote class="wwt-quote__body">
       <p class="wwt-quote__text">
         <slot />

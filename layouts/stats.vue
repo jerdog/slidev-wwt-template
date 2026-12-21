@@ -1,7 +1,10 @@
 <script setup lang="ts">
 import { computed } from "vue";
 import { useSlideContext } from "@slidev/client";
+import { useThemeOptions } from "../components/useThemeOptions";
 const { $frontmatter } = useSlideContext();
+
+const reveal = useThemeOptions().reveal(true);
 
 type StatItem = { value: string; label: string; caption?: string };
 const stats = computed<StatItem[]>(() => ($frontmatter?.stats ?? []) as StatItem[]);
@@ -10,7 +13,7 @@ const stats = computed<StatItem[]>(() => ($frontmatter?.stats ?? []) as StatItem
 <template>
   <div class="wwt-stats slidev-layout">
     <GradientRule />
-    <div class="wwt-monogram-mark wwt-stats__monogram" role="img" aria-label="WWT" />
+    <TopMonogram layout="stats" />
     <h1 v-if="$frontmatter?.title">
       {{ $frontmatter.title }}
     </h1>
@@ -20,7 +23,7 @@ const stats = computed<StatItem[]>(() => ($frontmatter?.stats ?? []) as StatItem
       :data-count="stats.length"
       :data-dense="stats.length > 4"
     >
-      <v-clicks>
+      <v-clicks v-if="reveal">
         <Stat
           v-for="(s, i) in stats"
           :key="i"
@@ -29,6 +32,15 @@ const stats = computed<StatItem[]>(() => ($frontmatter?.stats ?? []) as StatItem
           :caption="s.caption"
         />
       </v-clicks>
+      <template v-else>
+        <Stat
+          v-for="(s, i) in stats"
+          :key="i"
+          :value="s.value"
+          :label="s.label"
+          :caption="s.caption"
+        />
+      </template>
     </div>
     <Footer />
   </div>
@@ -72,27 +84,11 @@ const stats = computed<StatItem[]>(() => ($frontmatter?.stats ?? []) as StatItem
 }
 
 /* 5+ stats: no fixed column count, so let the grid wrap into as many
-   columns as fit rather than stacking or overflowing. The tighter gap and
-   smaller numeral keep a realistic value on one line in the narrower cards. */
+   columns as fit rather than stacking or overflowing. Numeral sizing lives
+   in Stat.vue: a container query scales each value to its own column, so
+   there are no per-count font-size overrides here. */
 .wwt-stats__grid[data-dense="true"] {
   grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
   gap: var(--wwt-space-8);
-}
-
-.wwt-stats__grid[data-dense="true"] :deep(.wwt-stat__value) {
-  font-size: 46px;
-}
-
-/* 96px (set in Stat.vue) reads fine at 1-2 stats, where each column is
-   wide. At 3 or 4 across, the column is too narrow for that size to hold a
-   realistic value ("10,000+", "Dec 2025") on one line — `min-width: 0` on
-   .wwt-stat stops it overflowing the slide, but it'd still force an ugly
-   wrap. Scale the numeral down as the row gets more crowded instead. */
-.wwt-stats__grid[data-count="3"] :deep(.wwt-stat__value) {
-  font-size: 72px;
-}
-
-.wwt-stats__grid[data-count="4"] :deep(.wwt-stat__value) {
-  font-size: 46px;
 }
 </style>

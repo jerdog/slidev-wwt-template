@@ -1,21 +1,23 @@
 <script setup lang="ts">
 import { computed } from "vue";
 import { useSlideContext } from "@slidev/client";
+import { useThemeOptions } from "../components/useThemeOptions";
 const { $frontmatter } = useSlideContext();
 
 type Member = { name: string; role: string; photo?: string };
+const reveal = useThemeOptions().reveal(true);
 const members = computed<Member[]>(() => ($frontmatter?.members ?? []) as Member[]);
 </script>
 
 <template>
   <div class="wwt-team slidev-layout">
     <GradientRule />
-    <div class="wwt-monogram-mark wwt-team__monogram" role="img" aria-label="WWT" />
+    <TopMonogram layout="team" />
     <h1 v-if="$frontmatter?.title">
       {{ $frontmatter.title }}
     </h1>
     <div v-auto-animate class="wwt-team__grid">
-      <v-clicks>
+      <v-clicks v-if="reveal">
         <PersonCard
           v-for="m in members"
           :key="m.name"
@@ -24,6 +26,15 @@ const members = computed<Member[]>(() => ($frontmatter?.members ?? []) as Member
           :photo="m.photo"
         />
       </v-clicks>
+      <template v-else>
+        <PersonCard
+          v-for="m in members"
+          :key="m.name"
+          :name="m.name"
+          :role="m.role"
+          :photo="m.photo"
+        />
+      </template>
     </div>
     <Footer />
   </div>

@@ -1,6 +1,9 @@
 <script setup lang="ts">
 import { useSlideContext } from "@slidev/client";
 const { $frontmatter } = useSlideContext();
+// `fit: cover` (default) crops the image to fill the panel; `contain` shows
+// it whole on a panel background — for charts and screenshots.
+const fit = $frontmatter?.fit === "contain" ? "contain" : "cover";
 </script>
 
 <template>
@@ -11,7 +14,7 @@ const { $frontmatter } = useSlideContext();
     ]"
   >
     <GradientRule />
-    <div class="wwt-monogram-mark wwt-image-feature__monogram" role="img" aria-label="WWT" />
+    <TopMonogram layout="image-feature" />
     <div class="wwt-image-feature__grid">
       <div class="wwt-image-feature__copy">
         <h1 v-if="$frontmatter?.title" class="wwt-image-feature__title">
@@ -20,7 +23,7 @@ const { $frontmatter } = useSlideContext();
         <slot />
       </div>
       <div
-        class="wwt-image-feature__image"
+        :class="['wwt-image-feature__image', `wwt-image-feature__image--${fit}`]"
         :style="{
           backgroundImage: `url(${String($frontmatter?.image ?? '/wwt-gradient-rule.png')})`,
         }"
@@ -76,5 +79,11 @@ const { $frontmatter } = useSlideContext();
   background-size: cover;
   background-position: center;
   border-radius: 8px;
+}
+
+.wwt-image-feature__image--contain {
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-color: var(--wwt-bg-panel);
 }
 </style>

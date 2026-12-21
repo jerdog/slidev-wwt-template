@@ -6,7 +6,7 @@ const { $frontmatter } = useSlideContext();
 <template>
   <div class="wwt-customer slidev-layout">
     <GradientRule />
-    <div class="wwt-monogram-mark wwt-customer__monogram" role="img" aria-label="WWT" />
+    <TopMonogram layout="customer" />
     <div class="wwt-customer__layout">
       <figure v-if="$frontmatter?.photo" class="wwt-customer__photo">
         <img :src="String($frontmatter.photo)" :alt="String($frontmatter?.name ?? '')" />

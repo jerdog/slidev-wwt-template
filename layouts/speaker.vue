@@ -21,7 +21,7 @@ const speakers = computed<Speaker[]>(() => ($frontmatter?.speakers ?? []) as Spe
 <template>
   <div class="wwt-speaker slidev-layout">
     <GradientRule />
-    <div class="wwt-monogram-mark wwt-speaker__monogram" role="img" aria-label="WWT" />
+    <TopMonogram layout="speaker" />
     <h1 v-if="$frontmatter?.title" class="wwt-speaker__heading">
       {{ $frontmatter.title }}
     </h1>

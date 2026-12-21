@@ -22,6 +22,9 @@ Code plugin for conversational authoring.
 - [Typography](#typography)
 - [Dark mode](#dark-mode)
 - [Animation](#animation)
+- [Theme options (`themeConfig`)](#theme-options-themeconfig)
+  - [Deck-level options](#deck-level-options)
+  - [Per-slide options](#per-slide-options)
 - [Custom CSS reference](#custom-css-reference)
   - [Utility classes](#utility-classes)
   - [Overriding a layout's internals](#overriding-a-layouts-internals)
@@ -29,7 +32,6 @@ Code plugin for conversational authoring.
 - [Claude Code plugin](#claude-code-plugin)
 - [Known issues](#known-issues)
   - [Theme public assets resolve to broken paths](#theme-public-assets-resolve-to-broken-paths)
-  - [`process` layout overflows past ~5 items](#process-layout-overflows-past-5-items)
   - [`<v-clicks>`-native layouts render empty on load](#v-clicks-native-layouts-render-empty-on-load)
 - [Developing this theme](#developing-this-theme)
 - [License](#license)
@@ -269,28 +271,28 @@ Iterate with `/wwt-slide-add` for one more slide at a time, run
 
 ## Layouts
 
-| Layout           | Purpose                                                                |
-| ---------------- | ---------------------------------------------------------------------- |
-| `cover`          | Title slide — dark gradient                                            |
-| `speaker`        | Speaker bio — 1 or 2 speakers with headshot, socials                   |
-| `section`        | Section break — large numeral + title                                  |
-| `default`        | White content slide with monogram + gradient rule                      |
-| `agenda`         | Numbered table of contents                                             |
-| `two-cols`       | Two columns: `::left::` / `::right::` (unmarked lead = left)           |
-| `quote`          | Pull quote (light or `dark: true`)                                     |
-| `image-feature`  | `title:` beside an edge-bleed image (`side: left\|right`)              |
-| `image-full`     | Full-bleed image with overlay headline                                 |
-| `stats`          | Big-number stats (1-4 in a row, 5+ wrap to a denser grid)              |
-| `team`           | Team grid with photos                                                  |
-| `comparison`     | Side-by-side cards, optional `::left::` / `::right::` / footer content |
-| `boxes`          | Responsive grid of labeled cards (2-6)                                 |
-| `timeline`       | Horizontal milestone strip, optional footer content                    |
-| `process`        | Numbered process steps                                                 |
-| `code-focus`     | Dark code-centric slide                                                |
-| `customer-quote` | Photo + large pull quote                                               |
-| `demo`           | Framed screenshot or iframe                                            |
-| `thank-you`      | Closing — "Thank You" + 1-2 speakers, socials, slides link             |
-| `end`            | Closing slide — "Make a new world happen"                              |
+| Layout           | Purpose                                                                                                     |
+| ---------------- | ----------------------------------------------------------------------------------------------------------- |
+| `cover`          | Title slide — dark gradient                                                                                 |
+| `speaker`        | Speaker bio — 1 or 2 speakers with headshot, socials                                                        |
+| `section`        | Section break — large numeral + title; `statement` for a sentence title                                     |
+| `default`        | White content slide with monogram + gradient rule                                                           |
+| `agenda`         | Numbered table of contents                                                                                  |
+| `two-cols`       | Two columns: `::left::` / `::right::` (unmarked lead = left)                                                |
+| `quote`          | Pull quote (light or `dark: true`)                                                                          |
+| `image-feature`  | `title:` beside an edge-bleed image (`side: left\|right`, `fit: cover\|contain`)                            |
+| `image-full`     | Full-bleed image with overlay headline (`fit: contain` shows it whole)                                      |
+| `stats`          | Big-number stats (1-4 in a row, 5+ wrap); values auto-size                                                  |
+| `team`           | Team grid with photos                                                                                       |
+| `comparison`     | Side-by-side cards, optional `::left::` / `::right::` / footer content; `variant: quote`, `wide`            |
+| `boxes`          | Responsive grid of labeled cards (2-8); `columns`, `compact`, `reveal`; a partly filled last row is centred |
+| `timeline`       | Horizontal milestone strip, optional footer content                                                         |
+| `process`        | Numbered process steps; `rows` (automatic from 6 steps)                                                     |
+| `code-focus`     | Dark code-centric slide                                                                                     |
+| `customer-quote` | Photo + large pull quote                                                                                    |
+| `demo`           | Framed screenshot or iframe                                                                                 |
+| `thank-you`      | Closing — "Thank You" + 1-2 speakers, socials, slides link                                                  |
+| `end`            | Closing slide — "Make a new world happen"                                                                   |
 
 ### `speaker` and `thank-you` frontmatter
 
@@ -420,6 +422,62 @@ Five built-in layouts use `v-auto-animate` + `<v-clicks>` already: `agenda`,
 `timeline`, `stats`, `team`, `process`. Each child appears on click with a
 smooth tween. `boxes` can opt into the same behavior with `reveal: true` in
 its frontmatter — off by default, so its cards all render immediately.
+Every one of the six takes `reveal: true | false` to override its default on
+a single slide, and a deck can switch click reveal off everywhere — see
+[Theme options](#theme-options-themeconfig).
+
+## Theme options (`themeConfig`)
+
+Options that apply to a whole deck go in a `themeConfig:` block in the deck's
+first (headmatter) frontmatter. Most have a per-slide counterpart in that
+slide's own frontmatter, which wins over the deck setting. An option that is
+unset anywhere keeps the layout's built-in behavior, so existing decks render
+exactly as before.
+
+```yaml
+---
+theme: wwt
+themeConfig:
+  clickReveal: false # no layout reveals its children on click
+  footerTitle: false # hide the title in the footer of every slide
+  topLogo: false # hide the top-left monogram on every slide
+---
+```
+
+### Deck-level options
+
+| `themeConfig` key | Default | Effect                                                                                                  |
+| ----------------- | ------- | ------------------------------------------------------------------------------------------------------- |
+| `clickReveal`     | layout  | `false` turns click reveal off on `agenda`, `timeline`, `stats`, `team`, `process`, and `boxes`         |
+| `footerTitle`     | `true`  | `false` hides the title text in the footer; the monogram, dark toggle, and page number stay             |
+| `topLogo`         | `true`  | `false` hides the top-left monogram that every light layout draws (the footer monogram is not affected) |
+
+`clickReveal: true` is also honored, and turns reveal on for `boxes` too.
+
+### Per-slide options
+
+| Slide frontmatter | Layouts                                                   | Effect                                                                                                                             |
+| ----------------- | --------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| `reveal`          | `agenda`, `timeline`, `stats`, `team`, `process`, `boxes` | `true` / `false` overrides `themeConfig.clickReveal` and the layout default (on for all but `boxes`)                               |
+| `hideFooterTitle` | any layout with a footer                                  | `true` hides the footer title on this slide; `false` shows it where the deck hides it                                              |
+| `topLogo`         | any light layout                                          | `true` / `false` overrides `themeConfig.topLogo` for this slide                                                                    |
+| `source`          | any layout that shows the footer                          | A citation, rendered as a muted caption just above the footer                                                                      |
+| `statement`       | `section`                                                 | `true` uses the smaller `--wwt-text-statement` title size; automatic when the title is longer than 40 characters, `false` opts out |
+| `columns`         | `boxes`                                                   | Column count (1-6). A partly filled last row is centred                                                                            |
+| `compact`         | `boxes`                                                   | `true` tightens each card's header and body padding                                                                                |
+| `rows`            | `process`                                                 | `true` lays steps out one per row; automatic from 6 steps, `false` forces columns                                                  |
+| `variant`         | `comparison`                                              | `quote` restyles the cards as pull quotes and centres the footer                                                                   |
+| `wide`            | `comparison`                                              | `true` trims the side padding so the cards use more of the slide                                                                   |
+| `fit`             | `image-feature`, `image-full`                             | `cover` (default) crops to fill; `contain` shows the whole image (on a panel background in `image-feature`)                        |
+
+Reveal off means the children render directly with no `<v-clicks>`, so there
+is nothing to click through and the slide is fully visible on load. See also
+the [`<v-clicks>`-native layouts](#v-clicks-native-layouts-render-empty-on-load)
+known issue.
+
+`CornerBadge` (the optional corner image wired up in a deck's own
+`global-top.vue`) now hides itself if its image fails to load, instead of
+re-requesting a missing file on every slide.
 
 ## Custom CSS reference
 
@@ -431,21 +489,22 @@ a custom slide looking like it belongs in the deck.
 
 **Color:**
 
-| Token                                        | Value                                                               |
-| -------------------------------------------- | ------------------------------------------------------------------- |
-| `--wwt-primary-base/medium/light/lightest`   | `#0086ea` / `#339eee` / `#66b6f2` / `#99cff7`                       |
-| `--wwt-secondary-base/medium/light/lightest` | `#1c0087` / `#49339f` / `#7766b7` / `#a499cf`                       |
-| `--wwt-accent1-base` … `--wwt-accent6-base`  | Royal Blue, Violet, Pink, Purple, Orange, Bright Red — accents only |
-| `--wwt-accent7-base`                         | `#1d1e48` Navy — the always-dark layout background                  |
-| `--wwt-ink-base`                             | Body text color — flips light/dark with `.dark`                     |
-| `--wwt-ink-white`                            | `#ffffff`, fixed regardless of mode                                 |
-| `--wwt-ink-muted`                            | Muted text — flips light/dark with `.dark`                          |
-| `--wwt-bg-base`                              | Slide background — flips light/dark with `.dark`                    |
+| Token                                        | Value                                                                                |
+| -------------------------------------------- | ------------------------------------------------------------------------------------ |
+| `--wwt-primary-base/medium/light/lightest`   | `#0086ea` / `#339eee` / `#66b6f2` / `#99cff7`                                        |
+| `--wwt-secondary-base/medium/light/lightest` | `#1c0087` / `#49339f` / `#7766b7` / `#a499cf`                                        |
+| `--wwt-accent1-base` … `--wwt-accent6-base`  | Royal Blue, Violet, Pink, Purple, Orange, Bright Red — accents only                  |
+| `--wwt-accent7-base`                         | `#1d1e48` Navy — the always-dark layout background                                   |
+| `--wwt-ink-base`                             | Body text color — flips light/dark with `.dark`                                      |
+| `--wwt-ink-white`                            | `#ffffff`, fixed regardless of mode                                                  |
+| `--wwt-ink-muted`                            | Muted text — flips light/dark with `.dark`                                           |
+| `--wwt-bg-base`                              | Slide background — flips light/dark with `.dark`                                     |
+| `--wwt-bg-panel`                             | Panel behind a contained image (`image-feature` `fit: contain`) — flips with `.dark` |
 
 **Spacing scale:** `--wwt-space-1/2/3/4/6/8/12/16` = `.25rem` through `4rem`.
 
 **Type scale:** `--wwt-text-cover` (72px), `-section` (84px),
-`-section-number` (220px), `-h1` (40px), `-h2` (28px), `-body` (20px),
+`-statement` (56px), `-section-number` (220px), `-h1` (40px), `-h2` (28px), `-body` (20px),
 `-caption` (16px), `-quote` (36px).
 
 **Other:** `--wwt-grad-cover` (the radial gradient behind `cover`),
@@ -569,18 +628,14 @@ Verify with `curl -sI http://localhost:3030/wwt-logo.png | head -1` — a
 `200 OK` with `Content-Type: text/html` means Vite's SPA fallback is
 serving `index.html` and the copy didn't land.
 
-### `process` layout overflows past ~5 items
-
-`process.vue` uses `grid-auto-flow: column` with no wrapping. Six or
-seven steps render off the right edge of the slide even with short
-labels. For 6+ steps, use `default` with your own grid.
-
 ### `<v-clicks>`-native layouts render empty on load
 
 `agenda`, `timeline`, `stats`, `team`, and `process` use `<v-clicks>`
 under the hood. On the first render they display nothing until you press
 `→`. When reviewing these slides in isolation, either advance the click
-counter or append `?clicks=999` to the URL.
+counter or append `?clicks=999` to the URL. To turn the reveal off instead,
+set `reveal: false` on the slide, or `themeConfig: { clickReveal: false }` for
+the whole deck (see [Theme options](#theme-options-themeconfig)).
 
 ## Developing this theme
 

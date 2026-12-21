@@ -1,7 +1,7 @@
 <template>
   <div class="wwt-default slidev-layout">
     <GradientRule class="wwt-default__rule" />
-    <div class="wwt-monogram-mark wwt-default__monogram" role="img" aria-label="WWT" />
+    <TopMonogram layout="default" />
     <div class="wwt-default__content">
       <slot />
     </div>
