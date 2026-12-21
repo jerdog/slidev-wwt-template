@@ -14,6 +14,9 @@ const { $frontmatter } = useSlideContext();
     <div class="wwt-monogram-mark wwt-image-feature__monogram" role="img" aria-label="WWT" />
     <div class="wwt-image-feature__grid">
       <div class="wwt-image-feature__copy">
+        <h1 v-if="$frontmatter?.title" class="wwt-image-feature__title">
+          {{ $frontmatter.title }}
+        </h1>
         <slot />
       </div>
       <div

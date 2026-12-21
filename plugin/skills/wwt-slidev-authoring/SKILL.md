@@ -26,11 +26,11 @@ content.
 | `section`        | No         | Section break with big numeral (dark)                              | `number` (string, e.g. `"01"`), `title`                                             |
 | `default`        | **Yes**    | General content slide (light)                                      | `title?` — the slide's H1 is the markdown `# Heading`                               |
 | `agenda`         | No         | Numbered table of contents                                         | `items: string[]`                                                                   |
-| `two-cols`       | **Yes**    | Two-column content                                                 | Uses Slidev `::left::` and `::right::` slots                                        |
+| `two-cols`       | **Yes**    | Two-column content                                                 | `::left::`/`::right::` slots (unmarked lead = left; mark explicitly)                |
 | `quote`          | **Yes**    | Pull quote (light by default, dark if `dark: true`)                | `attribution`, `role?`, `dark?`                                                     |
-| `image-feature`  | **Yes**    | Headline beside an edge-bleed image                                | `title?`, `image`, `imageAlt?`, `side: "left" \| "right"`                           |
-| `image-full`     | No         | Full-bleed image with overlay headline                             | `image`, `imageAlt?`, `headline?`                                                   |
-| `stats`          | No         | 1–4 big-number stats (auto-fits grid)                              | `title?`, `stats: { value: string, label: string, caption?: string }[]`             |
+| `image-feature`  | **Yes**    | Headline beside an edge-bleed image                                | `title?` (H1 above body), `image`, `imageAlt?`, `side: "left" \| "right"`           |
+| `image-full`     | No         | Full-bleed image with overlay headline                             | `image`, `imageAlt?`, `headline?` (not `title:`)                                    |
+| `stats`          | No         | 1–4 big-number stats; 5+ wrap to a denser grid                     | `title?`, `stats: { value: string, label: string, caption?: string }[]`             |
 | `team`           | No         | Team grid with photos                                              | `title?`, `members: { name, role, photo? }[]`                                       |
 | `comparison`     | **Yes**    | Side-by-side cards, optional `::left::`/`::right::`/footer content | `title?`, `left: { title, points: string[] }`, `right: { title, points: string[] }` |
 | `boxes`          | **Yes**    | Responsive grid of labeled cards (see capacity note below)         | `title?`, `boxes: { title, detail? }[]`, `reveal?` (bool, click-through)            |
@@ -48,7 +48,9 @@ content.
 column` with no wrapping — the 6th and 7th steps render off the right
   edge of the slide, even with short text. For 6+ steps, use `default`
   with your own CSS grid instead. Same watch-out likely applies to
-  `agenda`, `stats`, and `team` at higher counts; verify visually.
+  `agenda` and `team` at higher counts; verify visually. `stats` is the
+  exception: 5+ items wrap into a denser auto-fit grid with smaller
+  numerals, but keep it to 4 where you can.
 - **No source-line field.** Layouts like `process` and `agenda` have no
   dedicated field for citing a source. Fold citations into an existing
   string — usually `title` (e.g. `title: "The experience gap — Sonar

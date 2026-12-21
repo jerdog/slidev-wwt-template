@@ -4,7 +4,8 @@
     <div class="wwt-monogram-mark wwt-two-cols__monogram" role="img" aria-label="WWT" />
     <div class="wwt-two-cols__grid">
       <div class="wwt-two-cols__col">
-        <slot name="left" />
+        <slot v-if="$slots.left" name="left" />
+        <slot v-else />
       </div>
       <div class="wwt-two-cols__col">
         <slot name="right" />
