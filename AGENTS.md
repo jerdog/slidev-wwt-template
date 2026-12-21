@@ -76,6 +76,15 @@ var(--wwt-ink-muted); font-size: var(--wwt-text-caption);` — so an
   update `plugin/skills/wwt-slidev-authoring/SKILL.md` too, not just this
   repo's own README — the skill is what actually reaches an author's AI
   agent at authoring time, so a README-only fix is invisible to it.
+- **Upstream Slidev bug workarounds go in
+  [`styles/slidev-fixes.css`](./styles/slidev-fixes.css).** It is imported
+  from `styles/index.ts` and targets Slidev's own DOM (e.g. the closed Goto
+  dialog, `#slidev-goto-dialog`, which shows its full slide list under
+  Slidev 0.49 + fuse.js 7.3+). Comment each rule with the Slidev/dependency
+  versions it applies to so it can be deleted once fixed upstream. Every
+  such workaround also needs a `### …` entry under **Known issues** in the
+  README (plus its table-of-contents link) and in `SKILL.md`, so authors and
+  their agents recognise the symptom and don't "fix" slides instead.
 - **This repo doesn't author deck content.** `starter/slides.md` is a fixed
   reference deck, not a scratchpad. WWT tone, the sign-off convention
   ("Make a new world happen"), and frontmatter contracts for talks live in

@@ -1,0 +1,15 @@
+/*
+ * Workarounds for upstream Slidev behavior. Keep each one commented with the
+ * versions it applies to so it can be deleted once upstream fixes it.
+ */
+
+/*
+ * Slidev 0.49 + fuse.js >= 7.3: the Goto dialog (the `g` key) parks itself at
+ * `-top-20` when closed, and Slidev assumes `fuse.search('')` returns nothing
+ * so the slide list stays unrendered. Newer fuse.js returns every slide for an
+ * empty query, so the closed dialog leaves its full list on screen.
+ * Slidev disables the input whenever the dialog is closed, so hide on that.
+ */
+#slidev-goto-dialog:has(#slidev-goto-input:disabled) {
+  visibility: hidden;
+}

@@ -487,6 +487,19 @@ slide is broken. To remove the reveal itself, set `reveal: false` on the
 slide, or `themeConfig: { clickReveal: false }` in the deck's first
 frontmatter block, so everything renders on load.
 
+### Slidev's Goto slide list stays on screen
+
+**Symptom:** in `pnpm dev`, a vertical list of slide numbers and titles is
+permanently pinned to the top-right of every slide.
+
+**Cause:** it is Slidev's own Goto dialog (the `g` key), not a slide or
+layout. Slidev 0.49 expects `fuse.search('')` to return nothing, but
+fuse.js 7.3+ returns every slide, so the closed dialog keeps its list
+rendered. Don't edit slides to "fix" it.
+
+**Workaround:** the theme hides it in `styles/slidev-fixes.css`. On an older
+install, run `pnpm update slidev-theme-wwt`. The picker still opens with `g`.
+
 ### `:global(.dark)` silently fails to compile
 
 **Symptom:** a dark-mode color override written as
@@ -570,6 +583,11 @@ render taller than the slide's fixed canvas, clipped silently by
   warning, and the presenter toolbar button just stops working. The
   `cover` layout reads `presenterName` specifically to avoid this
   collision.
+
+- **Give title-less layouts a `title:` key.** `quote`, `image-full`, and
+  any slide whose first heading is absent appear as `undefined` in Slidev's
+  Goto picker (`g`) and slide overview. Add `title: <short label>` to the
+  slide's frontmatter.
 
 ## When you author
 

@@ -5,4 +5,5 @@ import "@fontsource/inter/700.css";
 
 import "./tokens.css";
 import "./layout.css";
+import "./slidev-fixes.css";
 import "./print.css";
