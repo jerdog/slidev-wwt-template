@@ -256,7 +256,9 @@ authoring changes needed — each list item appears with a tween as the
 presenter clicks. `boxes` can opt into the same behavior with
 `reveal: true`; without it, all boxes render immediately. To switch the
 reveal off, set `reveal: false` on a slide (works on all six) or
-`themeConfig: { clickReveal: false }` for the whole deck.
+`themeConfig: { clickReveal: false }` for the whole deck. For the full
+pattern (content visible on load, notes still cued), see
+[Click pattern](#click-pattern-content-visible-notes-cue-the-clicks).
 
 For emphasis animation on any element, use Slidev's built-in `<v-motion>`:
 
@@ -278,6 +280,86 @@ in `<v-clicks>`:
 
 </v-clicks>
 ```
+
+## Click pattern: content visible, notes cue the clicks
+
+To author a slide whose content stays visible while the speaker notes
+still cue clicks, turn reveal off and declare the click count yourself:
+
+1. Turn reveal off: `reveal: false` in the slide's frontmatter, or
+   `themeConfig: { clickReveal: false }` in the deck's headmatter for every
+   slide.
+2. Set Slidev's own `clicks: N` frontmatter to the number of `[click]`
+   cues in that slide's speaker notes. `clicks: N` sets the slide's total
+   click count.
+
+```markdown
+---
+layout: process
+reveal: false
+clicks: 3
+---
+
+# How we ship
+
+<!--
+Overview of the four-step flow.
+
+[click] Talking point for the first beat.
+
+[click] Talking point for the second beat.
+
+[click] Talking point for the third beat.
+-->
+```
+
+This replaces the `?clicks=999` workaround for layouts that render empty
+on load (see Known issues). Defaults are unchanged: the five list layouts
+reveal on click, `boxes` does not.
+
+## Speaker note style
+
+Notes give the overview and the talking point. They do not read the
+cards or bullets out point by point; the audience can already see them.
+
+Good:
+
+```markdown
+<!--
+Three things stood in the way of every rollout: ownership, tooling, and
+time. The pattern that worked is to fix ownership first.
+-->
+```
+
+Bad:
+
+```markdown
+<!--
+First card: Ownership. Second card: Tooling. Third card: Time. The first
+card says teams don't know who owns the rollout...
+-->
+```
+
+## Custom frontmatter
+
+Deck-level headmatter (first frontmatter block of `slides.md`):
+
+```yaml
+themeConfig:
+  clickReveal: false # default true for list layouts; false disables reveal deck-wide
+  footerTitle: false # hide the title in every footer
+  topLogo: false # hide the top logo
+```
+
+Per-slide frontmatter:
+
+| Key               | Values       | Effect                                                                                                                     |
+| ----------------- | ------------ | -------------------------------------------------------------------------------------------------------------------------- |
+| `reveal`          | `true/false` | `agenda`, `timeline`, `stats`, `team`, `process`, `boxes` only; overrides the deck's `clickReveal` for this slide          |
+| `topLogo`         | `true/false` | Show or hide the top logo on this slide                                                                                    |
+| `hideFooterTitle` | `true`       | Hide the title in this slide's footer                                                                                      |
+| `source`          | string       | Muted source caption above the footer; works on any layout that has a footer, e.g. `source: "Gartner, 2025"`               |
+| `clicks`          | number       | Slidev's own key: the slide's total click count (see [Click pattern](#click-pattern-content-visible-notes-cue-the-clicks)) |
 
 ## Slidev's built-in MCP server
 

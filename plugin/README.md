@@ -74,6 +74,7 @@ Teaches:
 - WWT tone of voice (purposeful, bold, simple, refreshing with a touch of humor)
 - Recommended narrative arcs for talks (cover → agenda → sections → recap → end)
 - Dark mode and animation patterns
+- The click pattern (`reveal: false` + `clicks: N`), speaker-note style, and custom frontmatter keys
 - Slidev's built-in MCP server: when it's attached, prefer its tools
 - YAML frontmatter formatting gotchas
 
