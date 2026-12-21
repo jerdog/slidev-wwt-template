@@ -28,6 +28,9 @@ declare module "@slidev/client" {
 
   export function useSlideContext(): {
     $frontmatter: Record<string, unknown>;
+    // Injected Slidev context. `themeConfigs` is the deck headmatter's
+    // `themeConfig:` block (present from @slidev/client 0.49).
+    $slidev?: { themeConfigs?: Record<string, unknown>; [key: string]: unknown };
     [key: string]: unknown;
   };
 

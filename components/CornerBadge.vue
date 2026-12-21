@@ -16,15 +16,26 @@
 // only currentSlideRoute is there). meta.slide.frontmatter is the same
 // path newer Slidev versions use to derive currentFrontmatter internally,
 // so this works across the whole supported range.
-import { computed } from "vue";
+import { computed, ref, watch } from "vue";
 import { useNav } from "@slidev/client";
 
-withDefaults(
+const props = withDefaults(
   defineProps<{
     src: string;
     rotate?: number;
   }>(),
   { rotate: -8 },
+);
+
+// A missing image (the starter's `/images/badge.png` before the file is
+// dropped in) would 404 on every slide. Hide on the first load error instead;
+// a changed `src` gets a fresh attempt.
+const failed = ref(false);
+watch(
+  () => props.src,
+  () => {
+    failed.value = false;
+  },
 );
 
 const { currentSlideRoute } = useNav();
@@ -34,12 +45,13 @@ const frontmatter = computed<Record<string, unknown>>(
 </script>
 
 <template>
-  <div v-if="!frontmatter?.hideBadge" class="wwt-corner-badge-layer" aria-hidden="true">
+  <div v-if="!frontmatter?.hideBadge && !failed" class="wwt-corner-badge-layer" aria-hidden="true">
     <img
       class="wwt-corner-badge"
       :src="src"
       alt=""
       :style="{ transform: `rotate(${rotate}deg)` }"
+      @error="failed = true"
     />
   </div>
 </template>

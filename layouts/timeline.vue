@@ -1,20 +1,22 @@
 <script setup lang="ts">
 import { useSlideContext } from "@slidev/client";
+import { useThemeOptions } from "../components/useThemeOptions";
 const { $frontmatter } = useSlideContext();
 
 type Event = { date: string; label: string; detail?: string };
+const reveal = useThemeOptions().reveal(true);
 const events = ($frontmatter?.events ?? []) as Event[];
 </script>
 
 <template>
   <div class="wwt-timeline slidev-layout">
     <GradientRule />
-    <div class="wwt-monogram-mark wwt-timeline__monogram" role="img" aria-label="WWT" />
+    <TopMonogram layout="timeline" />
     <h1 v-if="$frontmatter?.title">
       {{ $frontmatter.title }}
     </h1>
     <ol v-auto-animate class="wwt-timeline__line">
-      <v-clicks>
+      <v-clicks v-if="reveal">
         <li v-for="(e, i) in events" :key="i" class="wwt-timeline__event">
           <div class="wwt-timeline__dot" />
           <div class="wwt-timeline__date">
@@ -28,6 +30,20 @@ const events = ($frontmatter?.events ?? []) as Event[];
           </p>
         </li>
       </v-clicks>
+      <template v-else>
+        <li v-for="(e, i) in events" :key="i" class="wwt-timeline__event">
+          <div class="wwt-timeline__dot" />
+          <div class="wwt-timeline__date">
+            {{ e.date }}
+          </div>
+          <div class="wwt-timeline__label">
+            {{ e.label }}
+          </div>
+          <p v-if="e.detail" class="wwt-timeline__detail">
+            {{ e.detail }}
+          </p>
+        </li>
+      </template>
     </ol>
     <div v-if="$slots.default" class="wwt-timeline__footer">
       <slot />

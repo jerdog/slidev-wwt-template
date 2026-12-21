@@ -19,54 +19,71 @@ frontmatter — any markdown/HTML you put in the slide body is **silently
 dropped** (no error, no warning). Only layouts marked **Yes** accept body
 content.
 
-| Layout           | Body slot? | Use for                                                            | Key frontmatter                                                                     |
-| ---------------- | ---------- | ------------------------------------------------------------------ | ----------------------------------------------------------------------------------- |
-| `cover`          | No         | Deck title slide (dark)                                            | `title`, `subtitle?`, `presenterName?`, `presenterRole?`, `date?`                   |
-| `speaker`        | No         | Speaker bio, 1–2 speakers (light)                                  | `title?`, `speakers: { name, role?, company?, photo?, socials?, orgs? }[]`          |
-| `section`        | No         | Section break with big numeral (dark)                              | `number` (string, e.g. `"01"`), `title`                                             |
-| `default`        | **Yes**    | General content slide (light)                                      | `title?` — the slide's H1 is the markdown `# Heading`                               |
-| `agenda`         | No         | Numbered table of contents                                         | `items: string[]`                                                                   |
-| `two-cols`       | **Yes**    | Two-column content                                                 | `::left::`/`::right::` slots (unmarked lead = left; mark explicitly)                |
-| `quote`          | **Yes**    | Pull quote (light by default, dark if `dark: true`)                | `attribution`, `role?`, `dark?`                                                     |
-| `image-feature`  | **Yes**    | Headline beside an edge-bleed image                                | `title?` (H1 above body), `image`, `imageAlt?`, `side: "left" \| "right"`           |
-| `image-full`     | No         | Full-bleed image with overlay headline                             | `image`, `imageAlt?`, `headline?` (not `title:`)                                    |
-| `stats`          | No         | 1–4 big-number stats; 5+ wrap to a denser grid                     | `title?`, `stats: { value: string, label: string, caption?: string }[]`             |
-| `team`           | No         | Team grid with photos                                              | `title?`, `members: { name, role, photo? }[]`                                       |
-| `comparison`     | **Yes**    | Side-by-side cards, optional `::left::`/`::right::`/footer content | `title?`, `left: { title, points: string[] }`, `right: { title, points: string[] }` |
-| `boxes`          | **Yes**    | Responsive grid of labeled cards (see capacity note below)         | `title?`, `boxes: { title, detail? }[]`, `reveal?` (bool, click-through)            |
-| `timeline`       | **Yes**    | Horizontal milestone strip                                         | `title?`, `events: { date, label, detail? }[]`                                      |
-| `process`        | No         | Numbered process steps (see capacity note below)                   | `title?`, `steps: { title, detail? }[]`                                             |
-| `code-focus`     | **Yes**    | Dark code-centric slide                                            | `title?` — put a fenced code block in the slide body                                |
-| `customer-quote` | No         | Photo + large pull quote                                           | `quote`, `name`, `role`, `photo?`, `logo?`                                          |
-| `demo`           | No         | Framed screenshot or iframe                                        | `title?`, `src`, `caption?`, `iframe?` (bool)                                       |
-| `thank-you`      | No         | Closing, 1–2 speakers + slides link (dark)                         | `speakers: { name, socials? }[]`, `slidesUrl?`, `qr?`, `heading?`                   |
-| `end`            | No         | Closing slide — "Make a new world happen" (dark)                   | `signoff?` (overrides default tagline)                                              |
+| Layout           | Body slot? | Use for                                                            | Key frontmatter                                                                                                   |
+| ---------------- | ---------- | ------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------- |
+| `cover`          | No         | Deck title slide (dark)                                            | `title`, `subtitle?`, `presenterName?`, `presenterRole?`, `date?`                                                 |
+| `speaker`        | No         | Speaker bio, 1–2 speakers (light)                                  | `title?`, `speakers: { name, role?, company?, photo?, socials?, orgs? }[]`                                        |
+| `section`        | No         | Section break with big numeral (dark)                              | `number` (string, e.g. `"01"`), `title`, `statement?` (bool; auto-on for titles over ~40 chars)                   |
+| `default`        | **Yes**    | General content slide (light)                                      | `title?` — the slide's H1 is the markdown `# Heading`                                                             |
+| `agenda`         | No         | Numbered table of contents                                         | `items: string[]`, `reveal?` (bool)                                                                               |
+| `two-cols`       | **Yes**    | Two-column content                                                 | `::left::`/`::right::` slots (unmarked lead = left; mark explicitly)                                              |
+| `quote`          | **Yes**    | Pull quote (light by default, dark if `dark: true`)                | `attribution`, `role?`, `dark?`                                                                                   |
+| `image-feature`  | **Yes**    | Headline beside an edge-bleed image                                | `title?` (H1 above body), `image`, `imageAlt?`, `side: "left" \| "right"`, `fit?: "cover" \| "contain"`           |
+| `image-full`     | No         | Full-bleed image with overlay headline                             | `image`, `imageAlt?`, `headline?` (not `title:`), `fit?: "cover" \| "contain"`                                    |
+| `stats`          | No         | 1–4 big-number stats; 5+ wrap to a denser grid                     | `title?`, `stats: { value: string, label: string, caption?: string }[]`, `reveal?`                                |
+| `team`           | No         | Team grid with photos                                              | `title?`, `members: { name, role, photo? }[]`, `reveal?`                                                          |
+| `comparison`     | **Yes**    | Side-by-side cards, optional `::left::`/`::right::`/footer content | `title?`, `left: { title, points: string[] }`, `right: { title, points: string[] }`, `variant?: "quote"`, `wide?` |
+| `boxes`          | **Yes**    | Responsive grid of labeled cards (see capacity note below)         | `title?`, `boxes: { title, detail? }[]`, `columns?` (1–6), `compact?`, `reveal?` (bool, click-through)            |
+| `timeline`       | **Yes**    | Horizontal milestone strip                                         | `title?`, `events: { date, label, detail? }[]`, `reveal?`                                                         |
+| `process`        | No         | Numbered process steps (see capacity note below)                   | `title?`, `steps: { title, detail? }[]`, `rows?` (bool; auto-on at 6+ steps), `reveal?`                           |
+| `code-focus`     | **Yes**    | Dark code-centric slide                                            | `title?` — put a fenced code block in the slide body                                                              |
+| `customer-quote` | No         | Photo + large pull quote                                           | `quote`, `name`, `role`, `photo?`, `logo?`                                                                        |
+| `demo`           | No         | Framed screenshot or iframe                                        | `title?`, `src`, `caption?`, `iframe?` (bool)                                                                     |
+| `thank-you`      | No         | Closing, 1–2 speakers + slides link (dark)                         | `speakers: { name, socials? }[]`, `slidesUrl?`, `qr?`, `heading?`                                                 |
+| `end`            | No         | Closing slide — "Make a new world happen" (dark)                   | `signoff?` (overrides default tagline)                                                                            |
 
 ### Layout capacity notes
 
-- **`process` overflows past ~5 items.** Its grid uses `grid-auto-flow:
-column` with no wrapping — the 6th and 7th steps render off the right
-  edge of the slide, even with short text. For 6+ steps, use `default`
-  with your own CSS grid instead. Same watch-out likely applies to
-  `agenda` and `team` at higher counts; verify visually. `stats` is the
-  exception: 5+ items wrap into a denser auto-fit grid with smaller
-  numerals, but keep it to 4 where you can.
-- **No source-line field.** Layouts like `process` and `agenda` have no
-  dedicated field for citing a source. Fold citations into an existing
-  string — usually `title` (e.g. `title: "The experience gap — Sonar
-2026"`) or a `caption` if the layout has one. `stats` has per-item
-  `caption?` for this. `comparison`, `boxes`, and `timeline` can instead
-  take a citation as plain body content, rendered full-width below the
-  cards/milestones (see below).
-- **`boxes` is tested for 2–6 items.** Its grid adapts via CSS:
-  2 → 2 columns, 4 → 2×2, and 3/5/6 wrap naturally at 3 columns with no
-  extra frontmatter needed. 1 renders as a single full-width card — if
-  you only have one box, `default` is the more natural pick. 7+ isn't
-  explicitly designed for; the 3-column track keeps wrapping, but
-  verify visually before relying on it, the same caveat as `process`/
-  `agenda`/`stats`/`team` at their own edges. Its optional `reveal: true`
-  opts into the same `<v-clicks>` click-through as those layouts — and
-  inherits the empty-on-first-load quirk documented below when you do.
+- **`process` takes up to ~6 steps comfortably.** Up to 5 steps render as
+  columns; at 6 or more it switches to a one-step-per-row layout
+  automatically (`rows: true` forces that layout earlier — useful for long
+  step text — and `rows: false` forces columns). Rows fit about 6 steps on
+  one slide; for 7+, split the slide or use `default` with your own grid.
+  `agenda` and `team` have no such switch at higher counts; verify
+  visually. `stats` is the exception: 5+ items wrap into a denser auto-fit
+  grid, but keep it to 4 where you can.
+- **`source:` is the source-line field, on any layout that shows the
+  footer.** Put `source: "Sonar, 2026"` in a slide's frontmatter and it
+  renders as a muted caption just above the footer — no need to fold a
+  citation into `title`. (Dark layouts — `cover`, `section`, `end`,
+  `thank-you`, `code-focus`, `image-full` — have no footer, so `source`
+  does nothing there.) `stats` also has a per-item `caption?`, and
+  `comparison`, `boxes`, and `timeline` can take a citation as plain body
+  content, rendered full-width below the cards/milestones (see below).
+- **`boxes` is tested for 1–8 items.** Its grid adapts via CSS:
+  2 → 2 columns, 4 → 2×2, and 3/5/6 use 3 columns with no extra
+  frontmatter needed. A partly filled last row is centred (5 boxes show
+  3 + a centred 2). 1 renders as a single full-width card — if you only
+  have one box, `default` is the more natural pick. For 7–8 boxes set
+  `columns: 4`, and add `compact: true` to tighten each card's padding
+  when the detail text is short. Its optional `reveal: true` opts into the
+  same `<v-clicks>` click-through as those layouts — and inherits the
+  empty-on-first-load quirk documented below when you do.
+- **Long `section` titles: use `statement`.** A full-sentence title at
+  the default 84px wraps badly. `statement: true` uses the smaller
+  statement size, and it switches on automatically when the title is
+  longer than about 40 characters (`statement: false` opts out). Use
+  `section` rather than Slidev's `center`, which isn't a WWT layout.
+- **`stats` values auto-size to their column**, so a word like "Seconds"
+  stays on one line at 3–4 stats. Keep values short (a number or one word);
+  a long phrase still won't fit and should go in `label`.
+- **`comparison` quote variant.** `variant: quote` restyles the two cards
+  as pull quotes (the card `title` becomes the attribution line) and
+  centres any footer content; `wide: true` trims the side padding.
+- **`fit: contain` for charts and screenshots.** `image-feature` and
+  `image-full` crop their image to fill by default (`fit: cover`). Use
+  `fit: contain` to show the whole image — `image-feature` puts it on a
+  panel background; `image-full` drops the scrim, so omit `headline` there.
 - **Plain markdown tables are styled on-brand.** A header-row underline
   in the primary color plus hairline row dividers — no bespoke layout or
   hand-rolled HTML/CSS grid needed for simple tabular data. Works inside
@@ -105,6 +122,13 @@ column` with no wrapping — the 6th and 7th steps render off the right
   a source citation or a one-line callout; omit it and the slide renders
   exactly as before.
 
+- **Deck-wide switches live in `themeConfig:`.** In the deck's first
+  frontmatter block: `themeConfig: { clickReveal: false, footerTitle: false,
+topLogo: false }` turns off click reveal on every layout, the footer
+  title text, and the top-left monogram. Per slide, `reveal: true|false`
+  (the six list layouts), `hideFooterTitle: true`, and `topLogo: true|false`
+  override the deck setting. Unset keys change nothing. Full table in the
+  theme [README](../../../README.md#theme-options-themeconfig).
 - **`hideBadge: true` isn't layout-specific.** If the deck has a
   `CornerBadge` wired up via its own `global-top.vue` (see
   `/wwt-talk-new`'s optional corner-motif step), this flag suppresses it
@@ -230,7 +254,9 @@ Five layouts already reveal children on click via `v-auto-animate` +
 `<v-clicks>`: `agenda`, `timeline`, `stats`, `team`, `process`. No
 authoring changes needed — each list item appears with a tween as the
 presenter clicks. `boxes` can opt into the same behavior with
-`reveal: true`; without it, all boxes render immediately.
+`reveal: true`; without it, all boxes render immediately. To switch the
+reveal off, set `reveal: false` on a slide (works on all six) or
+`themeConfig: { clickReveal: false }` for the whole deck.
 
 For emphasis animation on any element, use Slidev's built-in `<v-motion>`:
 
@@ -375,7 +401,9 @@ click index is 0 (no children visible yet).
 **Workaround:** advance the click counter. Add `?clicks=999` to the URL
 to reveal everything, or press `→` repeatedly. When reviewing content in
 isolation (screenshot, MCP inspection), do this **before** concluding a
-slide is broken.
+slide is broken. To remove the reveal itself, set `reveal: false` on the
+slide, or `themeConfig: { clickReveal: false }` in the deck's first
+frontmatter block, so everything renders on load.
 
 ### `:global(.dark)` silently fails to compile
 

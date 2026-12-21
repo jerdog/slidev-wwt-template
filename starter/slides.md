@@ -187,6 +187,7 @@ _What every recurring deck should use._
 ---
 layout: boxes
 title: Everything you get
+compact: true
 boxes:
   - title: Layouts
     detail: 20 purpose-built slide types
@@ -225,6 +226,7 @@ Dates assume a mid-sized engagement; adjust per SOW.
 ---
 layout: process
 title: How we deliver
+source: Illustrative delivery model
 steps:
   - title: Listen
     detail: We start with your business outcomes.

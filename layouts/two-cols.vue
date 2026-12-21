@@ -1,7 +1,7 @@
 <template>
   <div class="wwt-two-cols slidev-layout">
     <GradientRule />
-    <div class="wwt-monogram-mark wwt-two-cols__monogram" role="img" aria-label="WWT" />
+    <TopMonogram layout="two-cols" />
     <div class="wwt-two-cols__grid">
       <div class="wwt-two-cols__col">
         <slot v-if="$slots.left" name="left" />

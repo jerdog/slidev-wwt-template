@@ -31,6 +31,7 @@
   --wwt-ink-white: #ffffff;
   --wwt-ink-muted: rgba(10, 11, 25, 0.7);
   --wwt-bg-base: #ffffff;
+  --wwt-bg-panel: #f2f6fb; /* image-feature `fit: contain` backdrop */
 
   /* Spacing scale (used by layouts) */
   --wwt-space-1: 0.25rem;
@@ -45,6 +46,7 @@
   /* Type scale (px to match Slidev's 1980x1080 canvas) */
   --wwt-text-cover: 72px;
   --wwt-text-section: 84px;
+  --wwt-text-statement: 56px; /* section title that is a full sentence */
   --wwt-text-section-number: 220px;
   --wwt-text-h1: 40px;
   --wwt-text-h2: 28px;
@@ -64,6 +66,7 @@
 
 .dark {
   --wwt-bg-base: #0a0b19;
+  --wwt-bg-panel: rgba(255, 255, 255, 0.06);
   --wwt-ink-base: #ffffff;
   --wwt-ink-muted: rgba(255, 255, 255, 0.7);
   --wwt-primary-lightest: rgba(102, 182, 242, 0.15);

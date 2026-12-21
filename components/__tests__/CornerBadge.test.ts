@@ -36,6 +36,19 @@ describe("CornerBadge", () => {
     expect(wrapper.find("img").attributes("style")).toContain("rotate(4deg)");
   });
 
+  it("hides itself when the image fails to load, so it stops re-requesting", async () => {
+    const wrapper = mount(CornerBadge, { props: { src: "/missing.png" } });
+    await wrapper.find("img").trigger("error");
+    expect(wrapper.find("img").exists()).toBe(false);
+  });
+
+  it("tries again when src changes after a failure", async () => {
+    const wrapper = mount(CornerBadge, { props: { src: "/missing.png" } });
+    await wrapper.find("img").trigger("error");
+    await wrapper.setProps({ src: "/present.png" });
+    expect(wrapper.find("img").attributes("src")).toBe("/present.png");
+  });
+
   it("is marked decorative for assistive tech", () => {
     const wrapper = mount(CornerBadge, { props: { src: "/badge.png" } });
     expect(wrapper.attributes("aria-hidden")).toBe("true");

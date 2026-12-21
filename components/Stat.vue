@@ -35,10 +35,19 @@ defineProps<{
      has no space or hyphen to break at). */
   min-width: 0;
   overflow-wrap: anywhere;
+  /* Size container for the value below: `cqi` units resolve against this
+     card's own inline size, so the numeral scales to whatever column the
+     grid gave it (1 stat or 4) instead of per-count font-size overrides.
+     Inline-size containment also stops a long value inflating the track. */
+  container-type: inline-size;
 }
 
 .wwt-stat__value {
-  font-size: 96px;
+  /* ~24% of the card width, capped at the original 96px (1-2 stats) and
+     floored so a very narrow column stays legible. nowrap keeps a single
+     word like "Seconds" from breaking mid-word at the size cqi picks. */
+  font-size: clamp(28px, 24cqi, 96px);
+  white-space: nowrap;
   font-weight: 300;
   color: var(--wwt-primary-base);
   line-height: 1;

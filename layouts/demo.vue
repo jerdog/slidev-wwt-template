@@ -6,7 +6,7 @@ const { $frontmatter } = useSlideContext();
 <template>
   <div class="wwt-demo slidev-layout">
     <GradientRule />
-    <div class="wwt-monogram-mark wwt-demo__monogram" role="img" aria-label="WWT" />
+    <TopMonogram layout="demo" />
     <h1 v-if="$frontmatter?.title">
       {{ $frontmatter.title }}
     </h1>
