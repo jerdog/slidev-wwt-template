@@ -457,19 +457,19 @@ themeConfig:
 
 ### Per-slide options
 
-| Slide frontmatter | Layouts                                                   | Effect                                                                                                                             |
-| ----------------- | --------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
-| `reveal`          | `agenda`, `timeline`, `stats`, `team`, `process`, `boxes` | `true` / `false` overrides `themeConfig.clickReveal` and the layout default (on for all but `boxes`)                               |
-| `hideFooterTitle` | any layout with a footer                                  | `true` hides the footer title on this slide; `false` shows it where the deck hides it                                              |
-| `topLogo`         | any light layout                                          | `true` / `false` overrides `themeConfig.topLogo` for this slide                                                                    |
-| `source`          | any layout that shows the footer                          | A citation, rendered as a muted caption just above the footer                                                                      |
-| `statement`       | `section`                                                 | `true` uses the smaller `--wwt-text-statement` title size; automatic when the title is longer than 40 characters, `false` opts out |
-| `columns`         | `boxes`                                                   | Column count (1-6). A partly filled last row is centred                                                                            |
-| `compact`         | `boxes`                                                   | `true` tightens each card's header and body padding                                                                                |
-| `rows`            | `process`                                                 | `true` lays steps out one per row; automatic from 6 steps, `false` forces columns                                                  |
-| `variant`         | `comparison`                                              | `quote` restyles the cards as pull quotes and centres the footer                                                                   |
-| `wide`            | `comparison`                                              | `true` trims the side padding so the cards use more of the slide                                                                   |
-| `fit`             | `image-feature`, `image-full`                             | `cover` (default) crops to fill; `contain` shows the whole image (on a panel background in `image-feature`)                        |
+| Slide frontmatter | Layouts                                                   | Effect                                                                                                                                    |
+| ----------------- | --------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| `reveal`          | `agenda`, `timeline`, `stats`, `team`, `process`, `boxes` | `true` / `false` overrides `themeConfig.clickReveal` and the layout default (on for all but `boxes`)                                      |
+| `hideFooterTitle` | any layout with a footer                                  | `true` hides the footer title on this slide; `false` shows it where the deck hides it                                                     |
+| `topLogo`         | any light layout                                          | `true` / `false` overrides `themeConfig.topLogo` for this slide                                                                           |
+| `source`          | any layout that shows the footer                          | A citation, rendered as a muted caption just above the footer                                                                             |
+| `statement`       | `section`                                                 | `true` uses the smaller `--wwt-text-statement` title size; automatic when the title is longer than 40 characters, `false` opts out        |
+| `columns`         | `boxes`                                                   | Column count (1-6). A partly filled last row is centred                                                                                   |
+| `compact`         | `boxes`                                                   | `true` tightens each card's header and body padding                                                                                       |
+| `rows`            | `process`                                                 | `true` lays steps out one per row, sized to fit above the footer (type shrinks as needed); automatic from 6 steps, `false` forces columns |
+| `variant`         | `comparison`                                              | `quote` restyles the cards as pull quotes and centres the footer                                                                          |
+| `wide`            | `comparison`                                              | `true` trims the side padding so the cards use more of the slide                                                                          |
+| `fit`             | `image-feature`, `image-full`                             | `cover` (default) crops to fill; `contain` shows the whole image (on a panel background in `image-feature`)                               |
 
 Reveal off means the children render directly with no `<v-clicks>`, so there
 is nothing to click through and the slide is fully visible on load. See also
