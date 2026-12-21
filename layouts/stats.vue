@@ -14,7 +14,12 @@ const stats = computed<StatItem[]>(() => ($frontmatter?.stats ?? []) as StatItem
     <h1 v-if="$frontmatter?.title">
       {{ $frontmatter.title }}
     </h1>
-    <div v-auto-animate class="wwt-stats__grid" :data-count="stats.length">
+    <div
+      v-auto-animate
+      class="wwt-stats__grid"
+      :data-count="stats.length"
+      :data-dense="stats.length > 4"
+    >
       <v-clicks>
         <Stat
           v-for="(s, i) in stats"
@@ -64,6 +69,18 @@ const stats = computed<StatItem[]>(() => ($frontmatter?.stats ?? []) as StatItem
 
 .wwt-stats__grid[data-count="4"] {
   grid-template-columns: repeat(4, 1fr);
+}
+
+/* 5+ stats: no fixed column count, so let the grid wrap into as many
+   columns as fit rather than stacking or overflowing. The tighter gap and
+   smaller numeral keep a realistic value on one line in the narrower cards. */
+.wwt-stats__grid[data-dense="true"] {
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: var(--wwt-space-8);
+}
+
+.wwt-stats__grid[data-dense="true"] :deep(.wwt-stat__value) {
+  font-size: 46px;
 }
 
 /* 96px (set in Stat.vue) reads fine at 1-2 stats, where each column is

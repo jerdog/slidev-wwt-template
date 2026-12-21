@@ -276,11 +276,11 @@ Iterate with `/wwt-slide-add` for one more slide at a time, run
 | `section`        | Section break — large numeral + title                                  |
 | `default`        | White content slide with monogram + gradient rule                      |
 | `agenda`         | Numbered table of contents                                             |
-| `two-cols`       | Two-column content using `::left::` / `::right::`                      |
+| `two-cols`       | Two columns: `::left::` / `::right::` (unmarked lead = left)           |
 | `quote`          | Pull quote (light or `dark: true`)                                     |
-| `image-feature`  | Headline beside an edge-bleed image (`side: left\|right`)              |
+| `image-feature`  | `title:` beside an edge-bleed image (`side: left\|right`)              |
 | `image-full`     | Full-bleed image with overlay headline                                 |
-| `stats`          | 1-4 big-number stats                                                   |
+| `stats`          | Big-number stats (1-4 in a row, 5+ wrap to a denser grid)              |
 | `team`           | Team grid with photos                                                  |
 | `comparison`     | Side-by-side cards, optional `::left::` / `::right::` / footer content |
 | `boxes`          | Responsive grid of labeled cards (2-6)                                 |

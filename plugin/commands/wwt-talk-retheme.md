@@ -30,7 +30,7 @@ approving the plan before either pass writes to disk.
    | `intro`              | `cover` + `speaker`  | WWT has no `intro`; `cover` covers the title, `speaker` covers an about-me/bio section if the source has one          |
    | `default`            | `default`            | Keep                                                                                                                  |
    | `section`            | `section`            | Add `number` (string) if missing                                                                                      |
-   | `two-cols`           | `two-cols`           | Keep; verify `::left::` / `::right::` slots present                                                                   |
+   | `two-cols`           | `two-cols`           | Keep; mark `::left::` / `::right::` explicitly (unmarked leading content renders as left col)                         |
    | `two-cols-header`    | `two-cols`           | Move header into a preceding `default` slide or into left col                                                         |
    | `quote`              | `quote`              | Keep; add `attribution` if missing                                                                                    |
    | `center`             | `default`            | WWT doesn't offer center-only; use `default`                                                                          |

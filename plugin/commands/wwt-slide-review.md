@@ -60,6 +60,8 @@ You are reviewing an existing WWT deck for brand compliance and quality.
 ### Accessibility & rendering
 
 - Flag any `image-full` or `image-feature` slide without `imageAlt:`.
+- Flag any `stats` slide with more than 4 items — it falls back to a wrapping
+  grid with smaller numerals; split it across slides or trim to 4.
 - Flag any slide where nested YAML looks flattened by Prettier
   (e.g. `left:\ntitle:` on separate lines without indentation, or `points:`
   as an inline flow string). Recommend adding `slides.md` to
